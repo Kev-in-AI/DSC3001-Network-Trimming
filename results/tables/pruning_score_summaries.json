@@ -1,0 +1,96 @@
+{
+  "calibration_partition": "fit",
+  "calibration_samples": 2438,
+  "toy_apoz": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "toy_contribution": [
+    5.0,
+    4.0,
+    17.0
+  ],
+  "layer_summaries": [
+    {
+      "method": "apoz",
+      "hidden_layer": 1,
+      "neurons": 25,
+      "min": 0.26989335520918784,
+      "mean": 0.5031665299425758,
+      "max": 0.8453650533223954,
+      "zero_scores": 0,
+      "distinct_scores": 25
+    },
+    {
+      "method": "apoz",
+      "hidden_layer": 2,
+      "neurons": 50,
+      "min": 0.0,
+      "mean": 0.5709762100082034,
+      "max": 1.0,
+      "zero_scores": 3,
+      "distinct_scores": 41
+    },
+    {
+      "method": "apoz",
+      "hidden_layer": 3,
+      "neurons": 50,
+      "min": 0.0,
+      "mean": 0.5125430680885972,
+      "max": 1.0,
+      "zero_scores": 3,
+      "distinct_scores": 44
+    },
+    {
+      "method": "apoz",
+      "hidden_layer": 4,
+      "neurons": 25,
+      "min": 0.0,
+      "mean": 0.47182936833470057,
+      "max": 1.0,
+      "zero_scores": 2,
+      "distinct_scores": 20
+    },
+    {
+      "method": "contribution",
+      "hidden_layer": 1,
+      "neurons": 25,
+      "min": 0.0066050354790630535,
+      "mean": 0.1415398917764317,
+      "max": 0.382833098674473,
+      "zero_scores": 0,
+      "distinct_scores": 25
+    },
+    {
+      "method": "contribution",
+      "hidden_layer": 2,
+      "neurons": 50,
+      "min": 0.0,
+      "mean": 0.07900153751125041,
+      "max": 0.40805911651064586,
+      "zero_scores": 8,
+      "distinct_scores": 43
+    },
+    {
+      "method": "contribution",
+      "hidden_layer": 3,
+      "neurons": 50,
+      "min": 0.0,
+      "mean": 0.06683978464188466,
+      "max": 0.3279650451231016,
+      "zero_scores": 5,
+      "distinct_scores": 46
+    },
+    {
+      "method": "contribution",
+      "hidden_layer": 4,
+      "neurons": 25,
+      "min": 0.0,
+      "mean": 0.05658624726308752,
+      "max": 0.5335312424132348,
+      "zero_scores": 5,
+      "distinct_scores": 21
+    }
+  ]
+}

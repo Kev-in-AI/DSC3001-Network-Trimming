@@ -1,0 +1,52 @@
+{
+  "protocol": "fit_only",
+  "model": {
+    "architecture": [
+      7,
+      25,
+      50,
+      50,
+      25,
+      1
+    ],
+    "epochs": 1000,
+    "learning_rate": 0.01,
+    "initialization_seed": 2,
+    "blas_threads_requested": 1
+  },
+  "dataset": {
+    "arff_sha256": "1af97883100c89de2ea2972f7a28d428f4f1c14711a61defc0b0569e9eb65665",
+    "original_split_seed": 42,
+    "validation_fraction_of_original_training": 0.2,
+    "validation_seed": 42,
+    "scaler_fit_samples": 2438,
+    "fit_class_counts": {
+      "Cammeo": 1043,
+      "Osmancik": 1395
+    },
+    "validation_class_counts": {
+      "Cammeo": 261,
+      "Osmancik": 349
+    }
+  },
+  "fit": {
+    "accuracy": 0.9319114027891715,
+    "correct_predictions": 2272,
+    "samples": 2438,
+    "binary_cross_entropy": 0.3131023581985011
+  },
+  "validation": {
+    "accuracy": 0.9360655737704918,
+    "correct_predictions": 571,
+    "samples": 610,
+    "binary_cross_entropy": 0.31156196729825947
+  },
+  "complexity": {
+    "total_parameters": 5351,
+    "weights": 5200,
+    "biases": 151,
+    "parameter_memory_bytes": 42808,
+    "parameter_dtype": "float64",
+    "dense_multiply_adds_per_example": 5200
+  }
+}

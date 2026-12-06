@@ -1,0 +1,40 @@
+{
+  "scoring_started_at_utc": "2026-12-06T14:18:42.556042+00:00",
+  "verified_lock_sha256": "e60543c4247020773dd993a670e314cd77ef52ab25ebffac461fe4d20261bf47",
+  "cached_checkpoints_verified": 366,
+  "reserved_partitions": {
+    "optdigits": {
+      "archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+      "test_member": "optdigits.tes",
+      "predefined_stratification_seed": 42,
+      "fit_validation_test_counts": [
+        3058,
+        765,
+        1797
+      ],
+      "manifest_indices_and_class_counts_verified": true,
+      "partition_row_id_overlap": 0,
+      "test_rows_with_equal_raw_feature_vector_in_fit": 0,
+      "official_writer_independent_test": true,
+      "fit_only_scaler_exactly_reproduced": true,
+      "test_used_for_training_or_selection": false
+    },
+    "letter": {
+      "archive_sha256": "3b5f07a334697b6cace4fbae22940393a18fee596e73f68d97ce5973d52dc60f",
+      "test_member": "letter-recognition.data",
+      "predefined_stratification_seed": 42,
+      "fit_validation_test_counts": [
+        12800,
+        3200,
+        4000
+      ],
+      "manifest_indices_and_class_counts_verified": true,
+      "partition_row_id_overlap": 0,
+      "test_rows_with_equal_raw_feature_vector_in_fit": 349,
+      "official_writer_independent_test": false,
+      "fit_only_scaler_exactly_reproduced": true,
+      "test_used_for_training_or_selection": false
+    }
+  },
+  "audit_note": "Letter stratification was predefined with seed 42. Test row IDs are disjoint from fit and validation, and only fit rows influence scaling, training and scoring rules. Equal vectors from distinct source rows are collisions in the supplied feature representation."
+}

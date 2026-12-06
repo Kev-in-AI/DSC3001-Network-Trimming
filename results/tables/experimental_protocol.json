@@ -1,0 +1,141 @@
+{
+  "study": "Controlled one-shot APoZ-based comparison on validation",
+  "training_seeds": [
+    2,
+    7,
+    11
+  ],
+  "architecture": [
+    7,
+    25,
+    50,
+    50,
+    25,
+    1
+  ],
+  "baseline_epochs": 1000,
+  "fine_tune_epochs": 200,
+  "learning_rate": 0.01,
+  "training": "One seeded baseline per seed. Full-batch gradient descent on fit from the corresponding initialization or compact checkpoint. Use the final update for each stage.",
+  "loss": "Mean binary cross-entropy with natural logarithms, as in the teaching baseline.",
+  "metric": "Fraction correct using probability > 0.5 for class 1.",
+  "dataset": {
+    "name": "UCI Rice (Cammeo and Osmancik)",
+    "arff_sha256": "1af97883100c89de2ea2972f7a28d428f4f1c14711a61defc0b0569e9eb65665",
+    "original_notebook_sha256": "85d380b768bcf178f402846fc34ee42a320ebd1a84c18613cf755ab483f98269",
+    "fit_samples": 2438,
+    "calibration_samples": 2438,
+    "validation_samples": 610,
+    "held_out_samples": 762,
+    "held_out_evaluated": false,
+    "original_heldout_fraction": 0.2,
+    "validation_fraction_of_original_training": 0.2,
+    "original_split_seed": 42,
+    "validation_split_seed": 42,
+    "scaling": "StandardScaler fitted on fit only."
+  },
+  "scores": {
+    "apoz": "Mean of exact post-ReLU zeros by neuron, descending removal priority.",
+    "contribution": "Mean absolute post-ReLU activation times L2 norm of the outgoing weight column, ascending removal priority.",
+    "activation_only": "Mean absolute post-ReLU activation, ascending removal priority.",
+    "outgoing_norm_only": "L2 norm of the outgoing weight column, ascending removal priority."
+  },
+  "ties": "Exact score ties prune smaller zero-based original neuron IDs first within layer.",
+  "overlap": "Jaccard is shared removed IDs divided by union. Replacements are half the symmetric difference. APoZ tie-resolvable replacements are observed replacements minus the minimum over all valid APoZ cutoff tie breaks with contribution IDs fixed.",
+  "plans": [
+    {
+      "target_reduction": 0.2,
+      "widths": [
+        7,
+        22,
+        44,
+        45,
+        22,
+        1
+      ],
+      "neurons_removed": [
+        3,
+        6,
+        5,
+        3
+      ],
+      "total_parameters": 4248,
+      "baseline_parameters": 5351,
+      "dense_multiply_adds_per_example": 4114,
+      "actual_reduction": 0.20612969538404036
+    },
+    {
+      "target_reduction": 0.4,
+      "widths": [
+        7,
+        19,
+        38,
+        39,
+        19,
+        1
+      ],
+      "neurons_removed": [
+        6,
+        12,
+        11,
+        6
+      ],
+      "total_parameters": 3213,
+      "baseline_parameters": 5351,
+      "dense_multiply_adds_per_example": 3097,
+      "actual_reduction": 0.3995514857036068
+    },
+    {
+      "target_reduction": 0.6,
+      "widths": [
+        7,
+        15,
+        31,
+        31,
+        16,
+        1
+      ],
+      "neurons_removed": [
+        10,
+        19,
+        19,
+        9
+      ],
+      "total_parameters": 2137,
+      "baseline_parameters": 5351,
+      "dense_multiply_adds_per_example": 2043,
+      "actual_reduction": 0.6006353952532237
+    }
+  ],
+  "allocation": "Step 2 proportional quotas by original hidden widths. Select the nearest whole-model parameter budget and keep it shared across methods and seeds.",
+  "counting": {
+    "parameters": "All physically stored weights and biases, including the output bias.",
+    "achieved_reduction": "(5351 - compact parameter count) / 5351.",
+    "macs": "One dense multiply-accumulate per weight per example. Excludes bias additions, nonlinearities, and preprocessing.",
+    "memory": "NumPy weight and bias array payloads in bytes, float64."
+  },
+  "aggregation": "Contribution minus APoZ in percentage points within each seed and budget. Unweighted seed mean and sample standard deviation (ddof=1).",
+  "ablations_completed": [
+    "activation_only",
+    "outgoing_norm_only"
+  ],
+  "latency_measured": false,
+  "environment": {
+    "python": "3.11.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "version": "0.3.21",
+        "num_threads": 1,
+        "threading_layer": "pthreads",
+        "architecture": "armv8"
+      }
+    ],
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "scikit-learn": "1.4.2",
+    "matplotlib": "3.8.0",
+    "threadpoolctl": "2.2.0"
+  }
+}

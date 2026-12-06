@@ -1,0 +1,55 @@
+{
+  "test_evaluated": false,
+  "selection_margin_pp": 0.5,
+  "datasets": {
+    "optdigits": {
+      "selected_capacity": "medium",
+      "capacity_mean_validation_accuracy": {
+        "small": 0.966884531590414,
+        "medium": 0.9712418300653595,
+        "large": 0.9747276688453159
+      },
+      "sensitivity_selected_capacity_at_tolerance_pp": {
+        "0.0": "large",
+        "0.5": "medium",
+        "1.0": "small"
+      },
+      "per_seed_highest_validation_accuracy_capacity": {
+        "2": "large",
+        "7": "large",
+        "11": "medium"
+      },
+      "widths": [
+        64,
+        64,
+        32,
+        10
+      ]
+    },
+    "letter": {
+      "selected_capacity": "large",
+      "capacity_mean_validation_accuracy": {
+        "small": 0.8940625,
+        "medium": 0.9321875,
+        "large": 0.9501041666666666
+      },
+      "sensitivity_selected_capacity_at_tolerance_pp": {
+        "0.0": "large",
+        "0.5": "large",
+        "1.0": "large"
+      },
+      "per_seed_highest_validation_accuracy_capacity": {
+        "2": "large",
+        "7": "large",
+        "11": "large"
+      },
+      "widths": [
+        16,
+        128,
+        64,
+        32,
+        26
+      ]
+    }
+  }
+}

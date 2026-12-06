@@ -1,0 +1,123 @@
+{
+  "scope": "Phase A capacity and pruning pilots; fit and validation only",
+  "test_evaluated": false,
+  "initialization_seeds": [
+    2,
+    7,
+    11
+  ],
+  "capacity_candidates_hidden_widths": {
+    "small": [
+      32,
+      16
+    ],
+    "medium": [
+      64,
+      32
+    ],
+    "large": [
+      128,
+      64,
+      32
+    ]
+  },
+  "schedules": {
+    "optdigits": {
+      "capacity": {
+        "epochs": 45,
+        "learning_rate": 0.003,
+        "batch_size": 256,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08,
+        "metric_interval": 5
+      },
+      "fine_tune": {
+        "epochs": 15,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08,
+        "metric_interval": 5
+      }
+    },
+    "letter": {
+      "capacity": {
+        "epochs": 75,
+        "learning_rate": 0.003,
+        "batch_size": 256,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08,
+        "metric_interval": 5
+      },
+      "fine_tune": {
+        "epochs": 20,
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "beta1": 0.9,
+        "beta2": 0.999,
+        "epsilon": 1e-08,
+        "metric_interval": 5
+      }
+    }
+  },
+  "optimizer": "Adam, bias-corrected, no weight decay, no early stopping, reset moments for fine-tuning",
+  "initialization": "NumPy PCG64; normal He for ReLU, inverse fan-in variance for logits, zero biases",
+  "batch_order": "NumPy PCG64 permutation every epoch; capacity seed 1000+seed, fine-tune 2000+seed; keep last batch",
+  "checkpoint_selection": "Use final epoch. Choose smallest by parameters within 0.5 pp of best mean validation accuracy.",
+  "metrics": "Top-1 argmax accuracy and mean natural-log softmax cross-entropy.",
+  "calibration": "Fit only, same selected unpruned checkpoint for both methods within each seed.",
+  "scores": {
+    "apoz": "Mean exact zeros in post-ReLU activations; higher removed first.",
+    "contribution": "Mean absolute post-ReLU activations times L2 norm of outgoing weight column; lower removed first."
+  },
+  "ties": "Smaller original hidden neuron ID removed first.",
+  "target_parameter_reductions": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "parameter_count": "All physically stored weights + biases.",
+  "mac_count": "One dense multiply-accumulate per stored weight per example.",
+  "plan": "Rice proportional allocation code, nearest feasible parameter reduction, shared physical widths.",
+  "float_dtype": "float64",
+  "environment": {
+    "python": "3.11.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "blas": [
+      {
+        "prefix": "libopenblas",
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "version": "0.3.21",
+        "num_threads": 1,
+        "threading_layer": "pthreads",
+        "architecture": "armv8"
+      }
+    ],
+    "numpy": "1.26.4",
+    "scikit-learn": "1.4.2",
+    "matplotlib": "3.8.0",
+    "threadpoolctl": "2.2.0"
+  },
+  "source_sha256": {
+    "experiments/extended/pilot.py": "76621d79d3c1a4c8e9f914f24cab396c6252dd5e17179c0b5cada2f09c9fa124",
+    "src/extended/pruning.py": "fcdc0bf28396648c332ffe5ee6ff78cccace121cc13517d76ea5d423233d1fc3",
+    "src/extended/__init__.py": "3dd23607a7390fb9c20be3e56943e1984e2491e76c10dd88990f0dc593cb7dcc",
+    "src/extended/model.py": "afd7f49a574ccbbbd56244757a0c42b906517eee1828b2db4efbec3c062e6a95",
+    "src/extended/data.py": "380862eba2a2771280d903a95c3e30b732240f4fe7c202983f5b3c6fbb3f86bb",
+    "src/pruning.py": "caf8e0ee1b0f456608a69360f6d5ad30682d5573d2c7f502777e7977c68e0e4e"
+  },
+  "datasets": {
+    "optdigits": {
+      "uci_id": 80,
+      "archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0"
+    },
+    "letter": {
+      "uci_id": 59,
+      "archive_sha256": "3b5f07a334697b6cace4fbae22940393a18fee596e73f68d97ce5973d52dc60f"
+    }
+  }
+}

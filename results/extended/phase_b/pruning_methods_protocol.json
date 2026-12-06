@@ -1,0 +1,213 @@
+{
+  "scope": "Phase B paired structured-neuron validation comparison",
+  "test_evaluated": false,
+  "phase_a_settings": {
+    "scope": "Phase A capacity and pruning pilots; fit and validation only",
+    "test_evaluated": false,
+    "initialization_seeds": [
+      2,
+      7,
+      11
+    ],
+    "capacity_candidates_hidden_widths": {
+      "small": [
+        32,
+        16
+      ],
+      "medium": [
+        64,
+        32
+      ],
+      "large": [
+        128,
+        64,
+        32
+      ]
+    },
+    "schedules": {
+      "optdigits": {
+        "capacity": {
+          "epochs": 45,
+          "learning_rate": 0.003,
+          "batch_size": 256,
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "epsilon": 1e-08,
+          "metric_interval": 5
+        },
+        "fine_tune": {
+          "epochs": 15,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "epsilon": 1e-08,
+          "metric_interval": 5
+        }
+      },
+      "letter": {
+        "capacity": {
+          "epochs": 75,
+          "learning_rate": 0.003,
+          "batch_size": 256,
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "epsilon": 1e-08,
+          "metric_interval": 5
+        },
+        "fine_tune": {
+          "epochs": 20,
+          "learning_rate": 0.001,
+          "batch_size": 256,
+          "beta1": 0.9,
+          "beta2": 0.999,
+          "epsilon": 1e-08,
+          "metric_interval": 5
+        }
+      }
+    },
+    "optimizer": "Adam, bias-corrected, no weight decay, no early stopping, reset moments for fine-tuning",
+    "initialization": "NumPy PCG64; normal He for ReLU, inverse fan-in variance for logits, zero biases",
+    "batch_order": "NumPy PCG64 permutation every epoch; capacity seed 1000+seed, fine-tune 2000+seed; keep last batch",
+    "checkpoint_selection": "Use final epoch. Choose smallest by parameters within 0.5 pp of best mean validation accuracy.",
+    "metrics": "Top-1 argmax accuracy and mean natural-log softmax cross-entropy.",
+    "calibration": "Fit only, same selected unpruned checkpoint for both methods within each seed.",
+    "scores": {
+      "apoz": "Mean exact zeros in post-ReLU activations; higher removed first.",
+      "contribution": "Mean absolute post-ReLU activations times L2 norm of outgoing weight column; lower removed first."
+    },
+    "ties": "Smaller original hidden neuron ID removed first.",
+    "target_parameter_reductions": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "parameter_count": "All physically stored weights + biases.",
+    "mac_count": "One dense multiply-accumulate per stored weight per example.",
+    "plan": "Rice proportional allocation code, nearest feasible parameter reduction, shared physical widths.",
+    "float_dtype": "float64",
+    "environment": {
+      "python": "3.11.7",
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "blas": [
+        {
+          "prefix": "libopenblas",
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "version": "0.3.21",
+          "num_threads": 1,
+          "threading_layer": "pthreads",
+          "architecture": "armv8"
+        }
+      ],
+      "numpy": "1.26.4",
+      "scikit-learn": "1.4.2",
+      "matplotlib": "3.8.0",
+      "threadpoolctl": "2.2.0"
+    },
+    "source_sha256": {
+      "experiments/extended/pilot.py": "76621d79d3c1a4c8e9f914f24cab396c6252dd5e17179c0b5cada2f09c9fa124",
+      "src/extended/pruning.py": "fcdc0bf28396648c332ffe5ee6ff78cccace121cc13517d76ea5d423233d1fc3",
+      "src/extended/__init__.py": "3dd23607a7390fb9c20be3e56943e1984e2491e76c10dd88990f0dc593cb7dcc",
+      "src/extended/model.py": "afd7f49a574ccbbbd56244757a0c42b906517eee1828b2db4efbec3c062e6a95",
+      "src/extended/data.py": "380862eba2a2771280d903a95c3e30b732240f4fe7c202983f5b3c6fbb3f86bb",
+      "src/pruning.py": "caf8e0ee1b0f456608a69360f6d5ad30682d5573d2c7f502777e7977c68e0e4e"
+    },
+    "datasets": {
+      "optdigits": {
+        "uci_id": 80,
+        "archive_sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0"
+      },
+      "letter": {
+        "uci_id": 59,
+        "archive_sha256": "3b5f07a334697b6cace4fbae22940393a18fee596e73f68d97ce5973d52dc60f"
+      }
+    }
+  },
+  "phase_a_artifact_sha256": {
+    "capacity_pilot.csv": "7c70d9b3ef187afd9d56499c3ed3e7279d7cf0fffe0c2814b8af71650eff0c18",
+    "dataset_manifest.json": "492e2245a4db4fb6709db9e6c7684299288530ee4fa979de0b795cfe9dfdbe48",
+    "selected_architectures.json": "9145bbb3b5a2f7169def3abd78194e35b49aa899f5ef314f11e2479303869183",
+    "pilot_protocol.json": "09b194bfaa4852faf9b5eefa84969c866ffa847c53ce63f1790175c8f542861a",
+    "initial_pruning_validation.csv": "3d0f46ef74af7cc0a45322e4168ed072a676fac15353875d7a7b43d0ca05931b"
+  },
+  "source_sha256": {
+    "experiments/extended/phase_b/analysis.py": "b025a307b4a664f298082502201f38e7e67f41449d839ff11b2f19f0f2003271",
+    "experiments/extended/phase_b/figures.py": "81291a337df92b2086fad0c430e01dd169462e585f74ccee0c185f4cd1a7a615",
+    "experiments/extended/phase_b/run.py": "49dae3d10f65376ba8d4fe25565611f3f1bf43012c32fee9b91805e52eac70db",
+    "experiments/extended/phase_b/scoring.py": "c711427f1377d04964db826c0e7ca867c33708734feb89ee3ddda662a990cda8"
+  },
+  "selected_architectures": {
+    "optdigits": {
+      "selected_capacity": "medium",
+      "capacity_mean_validation_accuracy": {
+        "small": 0.966884531590414,
+        "medium": 0.9712418300653595,
+        "large": 0.9747276688453159
+      },
+      "sensitivity_selected_capacity_at_tolerance_pp": {
+        "0.0": "large",
+        "0.5": "medium",
+        "1.0": "small"
+      },
+      "per_seed_highest_validation_accuracy_capacity": {
+        "2": "large",
+        "7": "large",
+        "11": "medium"
+      },
+      "widths": [
+        64,
+        64,
+        32,
+        10
+      ]
+    },
+    "letter": {
+      "selected_capacity": "large",
+      "capacity_mean_validation_accuracy": {
+        "small": 0.8940625,
+        "medium": 0.9321875,
+        "large": 0.9501041666666666
+      },
+      "sensitivity_selected_capacity_at_tolerance_pp": {
+        "0.0": "large",
+        "0.5": "large",
+        "1.0": "large"
+      },
+      "per_seed_highest_validation_accuracy_capacity": {
+        "2": "large",
+        "7": "large",
+        "11": "large"
+      },
+      "widths": [
+        16,
+        128,
+        64,
+        32,
+        26
+      ]
+    }
+  },
+  "methods": {
+    "apoz": "Mean exact zeros in post-ReLU activations; higher removed first.",
+    "contribution": "Mean absolute post-ReLU activations times L2 norm of outgoing weight column; lower removed first.",
+    "random": "Uniform random ordering of original hidden IDs independently per layer.",
+    "incoming_l2": "Euclidean norm of each hidden neuron's incoming weight row, excluding bias.",
+    "taylor": "Mean_i(abs(a_ji * dCE_i/da_ji)) on post-ReLU activations; divide once by fit size."
+  },
+  "random": {
+    "draws_per_checkpoint_per_budget": 5,
+    "rng": "NumPy PCG64, independent SeedSequence([root, UCI id, init seed, target percent, draw]).",
+    "root": 3812026,
+    "draw_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "taylor_batch_size": 256,
+  "paired_summary": "Average random masks within checkpoint and budget first; compute paired accuracy differences against that checkpoint's APoZ in percentage points. Report mean and sample SD across the three init seeds. Rank by mean accuracy with alphabetical display tie-break.",
+  "timing": "perf_counter_ns, one warmup and nine interleaved calls per checkpoint, single BLAS thread; score generation only. APoZ and contribution each include their own fit forward pass. Random times one 20%-target draw including RNG setup, representative because the complete permutation is quota-independent. Taylor includes the fit forward and activation backward passes. Excludes ranking, compaction, metrics, and fine-tuning."
+}
